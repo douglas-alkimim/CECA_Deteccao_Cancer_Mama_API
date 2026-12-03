@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-labelledby="title description">
+  <title id="title">Imagem ainda não selecionada</title>
+  <desc id="description">Espaço reservado para a pré-visualização do arquivo enviado.</desc>
+  <rect width="160" height="120" rx="18" fill="#eef5f0"/>
+  <rect x="24" y="22" width="112" height="76" rx="12" fill="#ffffff" stroke="#9ebdb2" stroke-width="3"/>
+  <circle cx="55" cy="49" r="9" fill="#d80808"/>
+  <path d="M37 85 65 61l18 16 13-11 27 19H37Z" fill="#2f9e35" opacity=".88"/>
+  <path d="M80 41v22m-11-11h22" stroke="#146c63" stroke-width="4" stroke-linecap="round"/>
+</svg>

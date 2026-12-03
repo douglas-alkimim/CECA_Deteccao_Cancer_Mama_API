@@ -1,0 +1,74 @@
+{
+  "audit": {
+    "path": "audit.json",
+    "sha256": "23e8cb76567fbc90a3f579911d479023018286311269474d93157033c9af7115"
+  },
+  "builder_sha256": "eb12c8fee64622a6511de2fae8ae34e78535565594cc6cd9fcb626a0e0e6544a",
+  "created_utc": "2026-11-25T00:13:32.603972+00:00",
+  "eligible_images": 7661,
+  "historical_inputs": {
+    "freeze_v2": {
+      "path": "manifests_three_model_v2/freeze.json",
+      "sha256": "63321175cac656b66e3cc7dc40337ee1ff4944db1aa307b073a493328229db67"
+    },
+    "selection_v2": {
+      "path": "manifests_three_model_v2/selection_v2.json",
+      "sha256": "b1471838a4c28c03aaa87d31b91f6f74a90eb4088ae18315f9c5548aa65db096"
+    },
+    "split_master_v1": {
+      "path": "manifests_three_model_v1/split_master_v3.csv",
+      "sha256": "a58c9cd5f4285827598d5c4388f2936c8e7d3c179d9161d0c8f84bfeb37bee35"
+    }
+  },
+  "image_bytes_rehashed_after_freeze": false,
+  "protocol": {
+    "path": ".specs/training-three-model-v4.md",
+    "sha256": "9a07bc89ab4165c830fa27009577b90d434b7c1662865fae47b10db7b4067978"
+  },
+  "provenance": {
+    "path": "provenance.json",
+    "sha256": "a67617380919aab5ba011b992c1a82f17e0b419c5cd645c7782ed59712dd6246"
+  },
+  "schema_version": 3,
+  "selected_images": 7661,
+  "selection": {
+    "path": "selection_v3.json",
+    "sha256": "d8d931c4f8e4c71a929bf6811d1ac1e2c38eb160cf3f1315ab6bc0f5121ffd6b"
+  },
+  "source_manifest": "binary_unique_manifest_v2.csv",
+  "source_manifest_sha256": "d812c963e2c67a60cf8fe8da1992ad189ea36d902a664cb4ed797ceb2cd8a0df",
+  "split_master": {
+    "path": "split_master_v5.csv",
+    "sha256": "938a111af6c71042121d6cc5538544f7048d0a5cc6a957d697bd812b2991f851"
+  },
+  "tasks": {
+    "benign_branch_v3": {
+      "classes": [
+        "F",
+        "TA",
+        "desconhecido"
+      ],
+      "manifest": "benign_branch_v3.csv",
+      "sha256": "226bfb06da0d7cb8031175efde90f7fb41186a623441c86c6354a5889615910b"
+    },
+    "binary_v5": {
+      "classes": [
+        "benigno",
+        "maligno"
+      ],
+      "manifest": "binary_v5.csv",
+      "sha256": "882dade19b95d7b8998391559519b68c5907eb75ec4956fad32795de7ee0cb61"
+    },
+    "malignant_branch_v3": {
+      "classes": [
+        "DC",
+        "MC",
+        "PC",
+        "desconhecido"
+      ],
+      "manifest": "malignant_branch_v3.csv",
+      "sha256": "7e11a623841848973c8095a851066c62a9ed32f81ee311cc83f9bceebeec8bb6"
+    }
+  },
+  "test_accessed": false
+}

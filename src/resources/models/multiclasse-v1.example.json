@@ -1,0 +1,11 @@
+{
+  "model_version": "multiclasse-v1",
+  "weights_path": "../../ml/multiclasse-v1.pth",
+  "architecture": "convnext_small",
+  "output_type": "class_logits",
+  "classes": [
+    {"id": "classe_a", "label": "Classe A", "binary": "benigno", "description": "Exemplo sintético de referência, não é um achado desta imagem."},
+    {"id": "classe_b", "label": "Classe B", "binary": "maligno"},
+    {"id": "classe_c", "label": "Classe C", "binary": "maligno"}
+  ]
+}

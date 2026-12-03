@@ -1,0 +1,57 @@
+[hidden] {
+  display: none !important;
+}
+
+body[data-authenticated="true"] .login-panel {
+  display: none !important;
+}
+
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+
+.preview[data-empty="true"] {
+  background: #f8fbf9;
+}
+
+.preview[data-empty="true"] img {
+  object-fit: contain;
+  padding: 8px;
+  background: #eef5f0;
+}
+
+.report-body p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.report-body p + p {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dce5df;
+  color: #475b57;
+}
+
+.report-body .report-review-note {
+  font-style: italic;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .brand-logo {
+    height: 44px;
+  }
+
+  .image-grid {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .image-grid figure {
+    scroll-snap-align: start;
+  }
+}

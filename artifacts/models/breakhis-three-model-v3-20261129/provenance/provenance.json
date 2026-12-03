@@ -1,0 +1,12 @@
+{
+  "additional_sources": [],
+  "commercial_or_redistribution_clearance": "not assessed for this local research run",
+  "local_archive_sha256": "d118014cf8a58f6d1fc4571e55efb523c932c85cfba2fb05627e455fc40bd640",
+  "official_access_terms": "non-commercial research with source citation",
+  "official_page": "https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-BreakHis/",
+  "official_page_footer_license": "CC BY 4.0",
+  "prior_verified_v2_freeze_sha256": "63321175cac656b66e3cc7dc40337ee1ff4944db1aa307b073a493328229db67",
+  "source_id": "BreaKHis_v1_UFPR",
+  "source_manifest_sha256": "d812c963e2c67a60cf8fe8da1992ad189ea36d902a664cb4ed797ceb2cd8a0df",
+  "source_url": "https://www.inf.ufpr.br/vri/databases/BreaKHis_v1.tar.gz"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "wave": "W002",
+  "bundle": {
+    "bundle_id": "breakhis-three-model-v3-20261129",
+    "model_version": "breakhis-three-model-v3",
+    "prepared": true,
+    "activated": false,
+    "manifest_sha256": "fb3c9d1faeadf8f2d913aa21dc300db74939273ddb69faf2e3d9351857cb72b3",
+    "registry_sha256": "50c8565f7f460987d3e3ed5729c373742a386f7d247ea88746b26cb1b4730d83"
+  },
+  "release_verification": "OK: 5368 imagens de treino, três manifestos iguais em caminhos, três pesos e todos os hashes",
+  "checks": {
+    "compileall": "passed",
+    "docker_compose_config": "passed",
+    "new_unit_tests": {"passed": 12, "failed": 0},
+    "directed_final_gate": {"passed": 15, "failed": 0},
+    "broad_host_suite": {"passed": 1734, "skipped": 66, "failed_after_fix": 0,
+      "host_only_omissions": ["reportlab ausente no host; validação reservada ao container"]}
+  },
+  "activation_barrier": "active.json absent; activation reserved for W004"
+}

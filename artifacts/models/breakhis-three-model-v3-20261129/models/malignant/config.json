@@ -1,0 +1,15 @@
+{
+  "task": "malignant_branch_v3",
+  "run_name": "malignant_densenet_seed20261124",
+  "seed": 20261124,
+  "max_epochs": 20,
+  "patience": 5,
+  "min_delta": 0.005,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "num_workers": 4,
+  "sampler_mode": "label_base",
+  "architecture": "densenet121",
+  "expected_freeze_sha256": "9a1afb496b2edc8de997e2c06afaad1a197ab46266e6fa413a9311655adb5cad"
+}

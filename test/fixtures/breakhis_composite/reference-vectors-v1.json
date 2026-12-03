@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "bundle_id": "breakhis-three-model-v3-20261129",
+  "model_version": "breakhis-three-model-v3",
+  "source_split": "val",
+  "test_accessed": false,
+  "reference_runtime": {
+    "torch": "2.12.0+cpu",
+    "torchvision": "0.27.0+cpu",
+    "preprocessing": "ml.training.TrainingTransforms.forSplit('val')"
+  },
+  "tolerances": {
+    "score_atol": 0.001,
+    "score_rtol": 0.0001
+  },
+  "checkpoint_sha256": {
+    "binary": "4aaf148626da9019ff8259c27f28add9f7cfa9336d3b7848606386509e4dcca9",
+    "benign_branch": "2f235e78f77dc3fefc8aa20bfc3ffa07bfc5d3f8772443ead1c01478228d2edc",
+    "malignant_branch": "c0b827dfcf0352c455c5f6a92ff40e265ecbadfd846fe88d6a201aef9c003724"
+  },
+  "vectors": [
+    {
+      "fixture_id": "benign_route_correct",
+      "source_image_path": "datasets/original/14-21978AB/SOB_B_TA-14-21978AB-100-001.png",
+      "source_image_sha256": "2ad257570927093a04cb4b92eb36b70d4de40403dff76129bcdc940317b7bb36",
+      "true_binary_audit_only": "benigno",
+      "binary_scores": {"benigno": 0.9440184012055397, "maligno": 0.0559815987944603},
+      "expected_route": "benigno",
+      "branch_scores": {"F": 0.8996680378913879, "TA": 0.07106904685497284, "desconhecido": 0.029262911528348923},
+      "expected_final_class": "F",
+      "known_route_error": false
+    },
+    {
+      "fixture_id": "malignant_route_correct",
+      "source_image_path": "datasets/original/14-11520/SOB_M_DC-14-11520-100-001.png",
+      "source_image_sha256": "b58f25cc160c63114752de7c2809811861c0b0cc1ba9f61931a2bda28d89136d",
+      "true_binary_audit_only": "maligno",
+      "binary_scores": {"benigno": 0.09948498010635376, "maligno": 0.9005150198936462},
+      "expected_route": "maligno",
+      "branch_scores": {"DC": 0.3434058129787445, "MC": 0.003374080639332533, "PC": 0.26747798919677734, "desconhecido": 0.38574206829071045},
+      "expected_final_class": "desconhecido",
+      "known_route_error": false
+    },
+    {
+      "fixture_id": "known_route_error",
+      "source_image_path": "datasets/original/14-21978AB/SOB_B_TA-14-21978AB-100-002.png",
+      "source_image_sha256": "f2d491a8cf6bd637ac0bbe65d843ccd434a45073b551be8795dd2562defddc7d",
+      "true_binary_audit_only": "benigno",
+      "binary_scores": {"benigno": 0.33144617080688477, "maligno": 0.6685538291931152},
+      "expected_route": "maligno",
+      "branch_scores": {"DC": 0.00000289715558210446, "MC": 0.00001464292381569976, "PC": 0.997014045715332, "desconhecido": 0.0029683541506528854},
+      "expected_final_class": "PC",
+      "known_route_error": true
+    }
+  ]
+}

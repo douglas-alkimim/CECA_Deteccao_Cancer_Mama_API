@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>IFES — histopatologia assistida por IA</title>
+  <link rel="stylesheet" href="/demo/assets/app.0436ef08.css?v=4">
+  <link rel="stylesheet" href="/demo/assets/scores.0436ef08.css?v=4">
+  <link rel="stylesheet" href="/demo/assets/portal-overrides.0436ef08.css?v=4">
+  <script src="/demo/assets/app.0436ef08.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+  <header class="topbar">
+    <a class="brand" href="/demo">
+      <img class="brand-logo" src="/demo/assets/ifes-horizontal-cor.png" alt="Instituto Federal do Espírito Santo">
+    </a>
+    <div class="session-tools" id="sessionTools" hidden>
+      <span id="profileName"></span>
+      <button class="button ghost" id="logoutButton" type="button">Sair</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <p class="eyebrow">Pesquisa institucional assistida por inteligência artificial</p>
+      <h1 id="heroTitle">Explore o pipeline, da imagem ao resultado composto.</h1>
+      <p>Envie uma imagem PNG ou JPEG e acompanhe o classificador binário e exatamente um ramo especializado.</p>
+    </section>
+
+    <section class="panel login-panel" id="loginPanel" aria-labelledby="loginTitle">
+      <div>
+        <p class="eyebrow">Acesso protegido</p>
+        <h2 id="loginTitle">Entrar no portal</h2>
+        <p>Use as credenciais fornecidas pelo responsável pelo ambiente.</p>
+      </div>
+      <form id="loginForm" novalidate>
+        <label for="login">Login</label>
+        <input id="login" name="login" autocomplete="username" required maxlength="128">
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button primary" id="loginButton" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section id="workspace" hidden>
+      <div class="workspace-grid">
+        <section class="panel upload-panel" aria-labelledby="uploadTitle">
+          <p class="step">01 · Imagem</p>
+          <h2 id="uploadTitle">Selecione uma imagem</h2>
+          <p>PNG ou JPEG, até 20 MiB. A imagem é normalizada antes de entrar na fila.</p>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-describedby="fileHelp">
+            <input id="fileInput" type="file" accept="image/png,image/jpeg" hidden>
+            <span class="drop-icon" aria-hidden="true">↑</span>
+            <strong>Arraste a imagem aqui</strong>
+            <span>ou pressione Enter para escolher</span>
+          </div>
+          <p id="fileHelp" class="help">Nenhum nome de arquivo é persistido.</p>
+          <div class="preview" id="previewPanel" data-empty="true">
+            <img id="previewImage" src="/demo/assets/image-placeholder.svg" alt="Espaço reservado para a pré-visualização da imagem">
+            <div><strong id="fileType">Nenhuma imagem selecionada</strong><span id="fileSize">A pré-visualização aparecerá aqui.</span></div>
+            <button class="button ghost" id="removeFileButton" type="button" hidden>Remover</button>
+          </div>
+          <div class="actions">
+            <button class="button primary" id="submitButton" type="button" disabled>Iniciar análise</button>
+            <button class="button ghost" id="cancelButton" type="button" hidden>Cancelar acompanhamento</button>
+          </div>
+        </section>
+
+        <section class="panel progress-panel" aria-labelledby="progressTitle">
+          <p class="step">02 · Processamento</p>
+          <h2 id="progressTitle">Acompanhe cada etapa</h2>
+          <div class="status-orb" id="statusOrb" data-state="idle" aria-hidden="true"></div>
+          <p class="status-title" id="statusTitle">Pronto para começar</p>
+          <p id="statusDetail">Selecione uma imagem para habilitar o envio.</p>
+          <progress id="progressBar" max="100" value="0" aria-label="Progresso do processamento"></progress>
+          <ol class="timeline" aria-label="Etapas do pipeline">
+            <li data-stage="proc">Recebido e enfileirado</li>
+            <li data-stage="running_inference">Inferência binária e do ramo</li>
+            <li data-stage="generating_heatmap">Mapas de relevância</li>
+            <li data-stage="generating_report">Texto assistivo</li>
+            <li data-stage="finish">Resultado disponível</li>
+          </ol>
+        </section>
+      </div>
+
+      <section class="results" id="resultsPanel" hidden aria-labelledby="resultsTitle">
+        <div class="results-heading">
+          <div><p class="step">03 · Resultado</p><h2 id="resultsTitle">Leitura composta</h2></div>
+          <a class="button secondary" id="pdfLink" href="#">Baixar pré-laudo em PDF</a>
+        </div>
+        <div class="decision-grid">
+          <article class="metric"><span>Decisão binária</span><strong id="binaryResult">—</strong><small>Score técnico, não probabilidade clínica</small></article>
+          <article class="metric"><span>Ramo executado</span><strong id="routeResult">—</strong><small>Somente um ramo por imagem</small></article>
+          <article class="metric"><span>Classe no ramo</span><strong id="classResult">—</strong><small id="modelVersion">Versão indisponível</small></article>
+        </div>
+        <div class="score-grid"><section><h3>Scores binários</h3><div id="binaryScores"></div></section><section><h3>Scores condicionais do ramo</h3><div id="branchScores"></div></section></div>
+        <div class="image-grid">
+          <figure><img id="sourceResultImage" alt="Imagem normalizada analisada"><figcaption>Imagem normalizada</figcaption></figure>
+          <figure><img id="binaryHeatmap" alt="Mapa de relevância da decisão binária"><figcaption>Mapa binário — relevância relativa</figcaption></figure>
+          <figure><img id="branchHeatmap" alt="Mapa de relevância do ramo especializado"><figcaption>Mapa do ramo — relevância relativa</figcaption></figure>
+        </div>
+        <article class="report-card"><h3>Pré-laudo assistivo</h3><div class="report-body" id="reportText"></div></article>
+        <p class="limitations">Os scores não são probabilidades clínicas calibradas. Os mapas não indicam área tumoral nem localização anatômica.</p>
+      </section>
+    </section>
+    <div class="toast" id="liveMessage" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <footer>Instituto Federal do Espírito Santo · Histopatologia assistida por IA</footer>
+</body>
+</html>

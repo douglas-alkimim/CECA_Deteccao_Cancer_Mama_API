@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "model_version": "binario-v1",
+  "weights_path": "../../../artifacts/models/breakhis-three-model-v3-20261129/models/binary/best.pth",
+  "architecture": "resnext50_32x4d",
+  "output_type": "one_logit",
+  "positive_class_id": "maligno",
+  "classes": [
+    {"id": "benigno", "label": "Benigno", "binary": "benigno"},
+    {"id": "maligno", "label": "Maligno", "binary": "maligno"}
+  ]
+}
